@@ -1,6 +1,7 @@
 import Game.Levels.HelloWorld.L01_HelloWorld
 import Game.Levels.HelloWorld.L02_HypothesisNames
 import Game.Levels.HelloWorld.L03_NonProp
+import Game.Levels.HelloWorld.L04_LetValues
 
 World "HelloWorld"
 Title "Hello World"

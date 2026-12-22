@@ -59,6 +59,22 @@ partial def matchExpr (pattern : Expr) (e : Expr) (bij : FVarBijection := {}) : 
   | _, _ => none
 
 
+/-- If the fvar's declaration is a non-Prop `let` with a value, return that value.
+These are the declarations whose values hints are matched against. -/
+def declValueToMatch? (fvar : Expr) : MetaM (Option Expr) := do
+  let decl ← fvar.fvarId!.getDecl
+  if let some v := decl.value? then
+    if (← isProp (← instantiateMVars decl.type)) then return none
+    return some (← instantiateMVars v)
+  return none
+
+/-- If the pattern carries a let-value to match, check that the candidate's declaration
+has the same value; returns the (possibly extended) bijection on success. -/
+def matchValue? (patVal? : Option Expr) (candidate : Expr) (bij : FVarBijection) : MetaM (Option FVarBijection) := do
+  let some value := patVal? | return some bij
+  let some candidateValue ← declValueToMatch? candidate | return none
+  return matchExpr value candidateValue bij
+
 /-- Check if each fvar in `patterns` has a matching fvar in `fvars` -/
 def matchDecls (patterns : Array Expr) (fvars : Array Expr) (strict := true) (initBij : FVarBijection := {}) : MetaM (Option FVarBijection) := do
   -- We iterate through the array backwards hoping that this will find us faster results
@@ -66,7 +82,10 @@ def matchDecls (patterns : Array Expr) (fvars : Array Expr) (strict := true) (in
   let mut bij := initBij
   for i in [:patterns.size] do
     let pattern := patterns[patterns.size - i - 1]!
+    let patVal? ← declValueToMatch? pattern
     if bij.forward.contains pattern.fvarId! then
+      if let some partner := bij.forward.get? pattern.fvarId! then
+        if (← matchValue? patVal? (mkFVar partner) bij).isNone then return none
       continue
     for j in [:fvars.size] do
       let fvar := fvars[fvars.size - j - 1]!
@@ -76,9 +95,10 @@ def matchDecls (patterns : Array Expr) (fvars : Array Expr) (strict := true) (in
       if let some bij' := matchExpr
           (← instantiateMVars $ ← inferType pattern)
           (← instantiateMVars $ ← inferType fvar) bij then
-        -- usedFvars := usedFvars.set! (fvars.size - j - 1) true
-        bij := bij'.insert pattern.fvarId! fvar.fvarId!
-        break
+        if let some bij'' ← matchValue? patVal? fvar bij' then
+          -- usedFvars := usedFvars.set! (fvars.size - j - 1) true
+          bij := bij''.insert pattern.fvarId! fvar.fvarId!
+          break
     if ! bij.forward.contains pattern.fvarId! then return none
 
   if !strict || fvars.all (fun fvar => bij.backward.contains fvar.fvarId!)
