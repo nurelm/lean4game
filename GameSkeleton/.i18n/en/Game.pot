@@ -1,7 +1,7 @@
 msgid ""
 msgstr "Project-Id-Version: Game v4.37.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16\n"
+"POT-Creation-Date: 2026-12-22\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
 "Language: en\n"
@@ -22,7 +22,7 @@ msgstr ""
 msgid "An equality"
 msgstr ""
 
-#: Game/Levels/HelloWorld.lean:9
+#: Game/Levels/HelloWorld.lean:10
 msgid "An optional world conclusion"
 msgstr ""
 
@@ -41,6 +41,7 @@ msgstr ""
 
 #: Game/Levels/HelloWorld/L02_HypothesisNames.lean:15
 #: Game/Levels/HelloWorld/L03_NonProp.lean:20
+#: Game/Levels/HelloWorld/L04_LetValues.lean:20
 msgid "Done!"
 msgstr ""
 
@@ -48,11 +49,16 @@ msgstr ""
 msgid "Game Skeleton"
 msgstr ""
 
+#. §0: `A`
+#: Game/Levels/HelloWorld/L04_LetValues.lean:15
+msgid "Good choice of §0! Now provide it as a witness."
+msgstr ""
+
 #: Game/Levels/HelloWorld/L01_HelloWorld.lean:6
 msgid "Hello Level"
 msgstr ""
 
-#: Game/Levels/HelloWorld.lean:6
+#: Game/Levels/HelloWorld.lean:7
 msgid "Hello World"
 msgstr ""
 
@@ -77,6 +83,10 @@ msgstr ""
 msgid "Introduce an auxilary result."
 msgstr ""
 
+#: Game/Levels/HelloWorld/L04_LetValues.lean:6
+msgid "Let Values"
+msgstr ""
+
 #. §0: `«{h}»`
 #: Game/Levels/HelloWorld/L01_HelloWorld.lean:19
 msgid "Maybe you should use §0 now."
@@ -84,6 +94,12 @@ msgstr ""
 
 #: Game/Levels/HelloWorld/L03_NonProp.lean:6
 msgid "Non-Prop-Valued"
+msgstr ""
+
+#. §0: `«{h}»`
+#. §1: `A`
+#: Game/Levels/HelloWorld/L04_LetValues.lean:17
+msgid "Now apply §0 to §1."
 msgstr ""
 
 #: Game/Doc/Theorems.lean:6
@@ -98,7 +114,7 @@ msgstr ""
 msgid "This conclusion is shown on the game overview once all worlds are completed."
 msgstr ""
 
-#: Game/Levels/HelloWorld.lean:11
+#: Game/Levels/HelloWorld.lean:12
 msgid "This introduction is shown before one enters level 1 of the hello world. Use markdown."
 msgstr ""
 
@@ -113,6 +129,12 @@ msgstr ""
 
 #: Game/Levels/HelloWorld/L01_HelloWorld.lean:27
 msgid "This last message appears if the level is solved."
+msgstr ""
+
+#. §0: `A`
+#: Game/Levels/HelloWorld/L04_LetValues.lean:8
+msgid "This level shows that hints can depend on the value of a definition:\n"
+"a hint only appears if you define §0 with the right value."
 msgstr ""
 
 #. §0: $\\textbf{LaTeX}$
